@@ -47,12 +47,40 @@ main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
 .price{font:600 22px/1 var(--display);color:var(--brand);margin-top:auto;font-variant-numeric:tabular-nums}
 .wa{display:block;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:11px 8px;border-radius:9px;min-height:44px}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
+.act{display:flex;min-height:44px}
+.add{flex:1;border:0;border-radius:9px;background:var(--brand);color:var(--bg);font:inherit;font-weight:700;padding:11px 8px;min-height:44px;cursor:pointer}
+.step{flex:1;display:flex;align-items:center;justify-content:space-between;border:2px solid var(--brand);border-radius:9px;overflow:hidden}
+.step button{width:46px;height:40px;border:0;background:none;color:var(--brand);font:700 22px/1 var(--body);cursor:pointer}
+.step b{font-variant-numeric:tabular-nums}
+#cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:8;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--wa);color:#fff;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.28);cursor:pointer;max-width:640px;margin:0 auto}
+#cartbar.on{display:flex}
+body{padding-bottom:84px}
+dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:calc(100% - 24px);max-width:560px;max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.sheet{padding:16px;display:grid;gap:14px}
+.sheet h2{font:600 22px/1.1 var(--display);margin:0}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.line .ph{width:56px;height:56px;border-radius:8px}
+.line .t{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+.line .m{font-size:12px;color:var(--muted)}
+.line .step{flex:none;width:112px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.form input,.form select,.form textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px var(--body)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.form .two{grid-template-columns:1fr}}
+.err{color:#b3342b;font-size:13px;min-height:18px}
+@media(prefers-color-scheme:dark){.err{color:#f08a80}}
+.send{border:0;border-radius:12px;background:var(--wa);color:#fff;font:inherit;font-weight:700;padding:14px;min-height:50px;cursor:pointer}
+.ghost{border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;padding:10px;cursor:pointer}
+.hint{font-size:12px;color:var(--muted);margin:0}
 </style>
 </head>
 <body>
 <header>
   <h1>Catálogo de bisutería</h1>
-  <p class="sub">Elige tu producto y pídelo por WhatsApp. Envíos a todo el país, pago contra entrega.</p>
+  <p class="sub">Agrega tus productos al carrito y envía tu pedido por WhatsApp. Envíos a todo el país, pago contra entrega.</p>
 </header>
 <div class="filters">
   <div class="in">
@@ -65,6 +93,29 @@ main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
 </main>
+<button id="cartbar" type="button" aria-label="Ver carrito"><span id="cb-n"></span><span>Ver carrito · <span id="cb-t"></span></span></button>
+<dialog id="cart" aria-label="Carrito y datos de envío">
+  <div class="sheet">
+    <h2>Tu pedido</h2>
+    <div id="lines"></div>
+    <div class="total"><span>Total a pagar contra entrega</span><span id="tot"></span></div>
+    <form class="form" id="form" novalidate>
+      <label>Nombre completo<input id="f-name" autocomplete="name" required></label>
+      <label>Celular (10 dígitos)<input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="3001234567" required></label>
+      <div class="two">
+        <label>Departamento<select id="f-dep" autocomplete="address-level1" required><option value="">Elegir…</option></select></label>
+        <label>Ciudad o municipio<input id="f-city" autocomplete="address-level2" required></label>
+      </div>
+      <label>Dirección completa<input id="f-addr" autocomplete="street-address" placeholder="Calle, número, casa o apto" required></label>
+      <label>Barrio<input id="f-hood"></label>
+      <label>Notas para la entrega (opcional)<textarea id="f-note" rows="2"></textarea></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="send" id="send" type="submit">Enviar pedido por WhatsApp</button>
+      <p class="hint">Se abre WhatsApp con tu pedido listo. Te confirmamos por ahí antes de despachar. Pagas al recibir.</p>
+    </form>
+    <div style="display:flex;gap:8px"><button class="ghost" id="keep" type="button" style="flex:1">Seguir comprando</button><button class="ghost" id="clear" type="button">Vaciar</button></div>
+  </div>
+</dialog>
 
 <script>
 /* Número de WhatsApp del vendedor con indicativo de país, solo dígitos (ej. 573001234567). Vacío: el cliente elige el contacto. */
@@ -73,6 +124,76 @@ const TYPE_LABEL={conjunto:"Conjuntos",pulsera:"Pulseras",cadena:"Cadenas",anill
 const $=id=>document.getElementById(id);
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-CO");
 let DATA=[],S={gender:"all",type:"all",q:""};
+const DEPS=["Amazonas","Antioquia","Arauca","Atlántico","Bogotá D.C.","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca","Cesar","Chocó","Córdoba","Cundinamarca","Guainía","Guaviare","Huila","La Guajira","Magdalena","Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés y Providencia","Santander","Sucre","Tolima","Valle del Cauca","Vaupés","Vichada"];
+let CART={};
+try{CART=JSON.parse(localStorage.getItem("carrito-v1")||"{}")||{}}catch(e){CART={}}
+const saveCart=()=>{try{localStorage.setItem("carrito-v1",JSON.stringify(CART))}catch(e){}};
+const byId=id=>DATA.find(x=>x.id===Number(id));
+function qty(id){return CART[id]||0}
+function setQty(id,q){q=Math.max(0,Math.min(20,q));if(q)CART[id]=q;else delete CART[id];saveCart();refreshAll()}
+function totals(){let n=0,t=0;for(const id in CART){const x=byId(id);if(x){n+=CART[id];t+=CART[id]*x.p}}return{n,t}}
+function spriteStyle(x){return x.s!=null?`style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"`:""}
+function actHtml(x){
+  const q=qty(x.id);
+  return q?`<div class="step"><button type="button" data-d="-1" aria-label="Quitar uno">−</button><b>${q} en carrito</b><button type="button" data-d="1" aria-label="Agregar uno">+</button></div>`
+          :`<button class="add" type="button">Agregar al carrito</button>`;
+}
+function bindAct(el,x){
+  el.innerHTML=actHtml(x);
+  const add=el.querySelector(".add");if(add)add.onclick=()=>setQty(x.id,1);
+  el.querySelectorAll(".step button").forEach(b=>b.onclick=()=>setQty(x.id,qty(x.id)+Number(b.dataset.d)));
+}
+function refreshAll(){
+  document.querySelectorAll(".card[data-id]").forEach(c=>{const x=byId(c.dataset.id);if(x)bindAct(c.querySelector(".act"),x)});
+  const {n,t}=totals();
+  $("cartbar").classList.toggle("on",n>0);
+  $("cb-n").textContent=n+(n===1?" producto":" productos");$("cb-t").textContent=fmt(t);
+  if($("cart").open)renderLines();
+}
+function renderLines(){
+  const box=$("lines");box.innerHTML="";
+  const ids=Object.keys(CART).filter(id=>byId(id));
+  if(!ids.length){box.innerHTML='<p class="hint">Tu carrito está vacío.</p>';$("tot").textContent=fmt(0);return}
+  for(const id of ids){
+    const x=byId(id),row=document.createElement("div");row.className="line";
+    row.innerHTML=`<div class="ph" role="img" aria-label="" ${spriteStyle(x)}></div><div><div class="t"></div><div class="m">Cód. ${x.id} · ${fmt(x.p)} c/u</div></div><div class="step"><button type="button" aria-label="Quitar uno">−</button><b>${CART[id]}</b><button type="button" aria-label="Agregar uno">+</button></div>`;
+    row.querySelector(".t").textContent=x.n;
+    const [m,pl]=row.querySelectorAll(".step button");
+    m.onclick=()=>setQty(x.id,qty(x.id)-1);pl.onclick=()=>setQty(x.id,qty(x.id)+1);
+    box.appendChild(row);
+  }
+  $("tot").textContent=fmt(totals().t);
+}
+function orderMessage(f){
+  const ref=Date.now().toString(36).slice(-5).toUpperCase();
+  const lines=Object.keys(CART).filter(id=>byId(id)).map(id=>{const x=byId(id);return `• ${CART[id]} x ${x.n} (Cód. ${x.id}) — ${fmt(x.p)} c/u = ${fmt(x.p*CART[id])}`});
+  return [`*NUEVO PEDIDO #${ref}*`,"",`Cliente: ${f.name}`,`Celular: ${f.phone}`,`Departamento: ${f.dep}`,`Ciudad: ${f.city}`,`Dirección: ${f.addr}`,f.hood?`Barrio: ${f.hood}`:"",f.note?`Notas: ${f.note}`:"","","*Productos*",...lines,"",`*Total contra entrega: ${fmt(totals().t)}*`].filter((l,i,a)=>!(l===""&&a[i-1]==="")).join("\n");
+}
+function submitOrder(e){
+  e.preventDefault();
+  const f={name:$("f-name").value.trim(),phone:$("f-phone").value.replace(/\D/g,""),dep:$("f-dep").value,city:$("f-city").value.trim(),addr:$("f-addr").value.trim(),hood:$("f-hood").value.trim(),note:$("f-note").value.trim()};
+  let err="";
+  if(!totals().n)err="Agrega al menos un producto.";
+  else if(f.name.length<3||!f.name.includes(" "))err="Escribe tu nombre y apellido.";
+  else if(!/^3\d{9}$/.test(f.phone))err="El celular debe tener 10 dígitos y empezar por 3.";
+  else if(!f.dep)err="Elige el departamento.";
+  else if(f.city.length<2)err="Escribe la ciudad o municipio.";
+  else if(f.addr.length<6)err="Escribe la dirección completa.";
+  $("err").textContent=err;if(err)return;
+  try{localStorage.setItem("datos-cliente-v1",JSON.stringify({name:f.name,phone:f.phone,dep:f.dep,city:f.city,addr:f.addr,hood:f.hood}))}catch(x){}
+  window.location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage(f))}`;
+}
+function initCart(){
+  for(const d of DEPS){const o=document.createElement("option");o.value=o.textContent=d;$("f-dep").appendChild(o)}
+  try{const k=JSON.parse(localStorage.getItem("datos-cliente-v1")||"null");if(k){$("f-name").value=k.name||"";$("f-phone").value=k.phone||"";$("f-dep").value=k.dep||"";$("f-city").value=k.city||"";$("f-addr").value=k.addr||"";$("f-hood").value=k.hood||""}}catch(e){}
+  for(const id of Object.keys(CART))if(!byId(id))delete CART[id];
+  $("cartbar").onclick=()=>{renderLines();$("err").textContent="";$("cart").showModal()};
+  $("keep").onclick=()=>$("cart").close();
+  $("clear").onclick=()=>{CART={};saveCart();refreshAll();$("cart").close()};
+  $("form").addEventListener("submit",submitOrder);
+  $("cart").addEventListener("click",e=>{if(e.target===$("cart"))$("cart").close()});
+  refreshAll();
+}
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function wa(x){
   const t=`Hola, quiero este producto:\n${x.n}\nCód. ${x.id} · ${fmt(x.p)}`;
@@ -95,8 +216,10 @@ function render(){
   for(const x of a){
     const c=document.createElement("article");c.className="card";
     const img=x.s!=null?`<div class="ph" role="img" aria-label="${x.n.replace(/"/g,"")}" style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"></div>`:`<div class="ph" role="img" aria-label="Foto no disponible" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:8px">Foto no disponible</div>`;
-    c.innerHTML=`${img}<div class="body"><div class="nm"></div><div class="code">Cód. ${x.id}</div><div class="price">${fmt(x.p)}</div><a class="wa" target="_blank" rel="noopener" href="${wa(x)}">Pedir por WhatsApp</a></div>`;
+    c.dataset.id=x.id;
+    c.innerHTML=`${img}<div class="body"><div class="nm"></div><div class="code">Cód. ${x.id}</div><div class="price">${fmt(x.p)}</div><div class="act"></div></div>`;
     c.querySelector(".nm").textContent=x.n;
+    bindAct(c.querySelector(".act"),x);
     grid.appendChild(c);
   }
 }
@@ -106,7 +229,7 @@ fetch("data.json").then(r=>r.json()).then(j=>{
   const counts={};DATA.forEach(x=>counts[x.t]=(counts[x.t]||0)+1);
   chips($("type"),"type",[["all","Todo"],...Object.keys(TYPE_LABEL).filter(k=>counts[k]).map(k=>[k,TYPE_LABEL[k]])]);
   $("q").addEventListener("input",e=>{S.q=e.target.value;render()});
-  render();
+  render();initCart();
 }).catch(()=>{$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">No se pudo cargar el catálogo.</div>'});
 </script>
 </body>
