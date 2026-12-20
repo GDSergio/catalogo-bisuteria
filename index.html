@@ -218,6 +218,16 @@ function wa(x){
   const t=`Hola, quiero este producto:\n${x.n}\nCód. ${x.id} · ${fmt(x.p)}`;
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 }
+/* Precios vigentes desde la API; si no responde, usa data.json (copia de respaldo). */
+async function loadCatalog(){
+  if(API_URL){
+    try{
+      const r=await fetch(API_URL+"/api/catalogo",{signal:AbortSignal.timeout(6000)});
+      if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}
+    }catch(e){}
+  }
+  return fetch("data.json").then(r=>r.json());
+}
 function chips(el,key,opts){
   el.innerHTML="";
   for(const [v,l] of opts){
@@ -242,7 +252,7 @@ function render(){
     grid.appendChild(c);
   }
 }
-fetch("data.json").then(r=>r.json()).then(j=>{
+loadCatalog().then(j=>{
   DATA=j;
   chips($("gender"),"gender",[["all","Todos"],["mujer","Mujer"],["hombre","Hombre"]]);
   const counts={};DATA.forEach(x=>counts[x.t]=(counts[x.t]||0)+1);
