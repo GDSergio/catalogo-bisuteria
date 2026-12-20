@@ -94,7 +94,7 @@ function render(){
   if(!a.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">No hay productos con esos filtros.</div>';return}
   for(const x of a){
     const c=document.createElement("article");c.className="card";
-    const img=x.s!=null?`<div class="ph" role="img" aria-label="${x.n.replace(/"/g,"")}" style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"></div>`:`<div class="ph" role="img" aria-label="Sin foto"></div>`;
+    const img=x.s!=null?`<div class="ph" role="img" aria-label="${x.n.replace(/"/g,"")}" style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"></div>`:`<div class="ph" role="img" aria-label="Foto no disponible" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:8px">Foto no disponible</div>`;
     c.innerHTML=`${img}<div class="body"><div class="nm"></div><div class="code">Cód. ${x.id}</div><div class="price">${fmt(x.p)}</div><a class="wa" target="_blank" rel="noopener" href="${wa(x)}">Pedir por WhatsApp</a></div>`;
     c.querySelector(".nm").textContent=x.n;
     grid.appendChild(c);
