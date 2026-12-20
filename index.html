@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de bisutería</title>
+<meta name="claude:search" content="Catálogo de bisutería para ver desde el celular: conjuntos, pulseras, cadenas, anillos, candongas y dijes, con foto, código y precio. Se filtra por mujer, hombre o tipo, se busca por nombre y cada producto tiene un botón para pedirlo por WhatsApp. Parecido a un catálogo de tienda en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Plan: verde botella + dorado, rejilla de 2 columnas en celular, filtros fijos arriba, precio grande */
+:root{
+  --bg:#f3f4f1; --card:#ffffff; --ink:#18221e; --muted:#5d6a64; --line:#dde2dd;
+  --brand:#14352c; --gold:#a8791f; --wa:#1a7f4b;
+  --display:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101614; --card:#18211e; --ink:#e8eee9; --muted:#9aa8a1; --line:#2b3732;
+  --brand:#7fc3a6; --gold:#d9a94a; --wa:#2f9c63; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#101614; --card:#18211e; --ink:#e8eee9; --muted:#9aa8a1; --line:#2b3732;
+  --brand:#7fc3a6; --gold:#d9a94a; --wa:#2f9c63; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--body)}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{font:600 28px/1.1 var(--display);margin:0 0 4px;text-wrap:balance}
+.sub{margin:0;color:var(--muted)}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
+.filters .in{max-width:1100px;margin:0 auto;display:grid;gap:8px}
+input[type=search]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;color:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.count{color:var(--muted);margin:0 0 10px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ph{width:100%;aspect-ratio:1;background-color:var(--bg);background-size:800% 800%;background-repeat:no-repeat;display:block}
+.body{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{font-weight:500;font-size:14px;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.code{font-size:12px;color:var(--muted)}
+.price{font:600 22px/1 var(--display);color:var(--brand);margin-top:auto;font-variant-numeric:tabular-nums}
+.wa{display:block;text-align:center;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:11px 8px;border-radius:9px;min-height:44px}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Catálogo de bisutería</h1>
+  <p class="sub">Elige tu producto y pídelo por WhatsApp. Envíos a todo el país, pago contra entrega.</p>
+</header>
+<div class="filters">
+  <div class="in">
+    <input id="q" type="search" placeholder="Buscar: cadena, pulsera, código…" aria-label="Buscar productos">
+    <div class="row" id="gender" role="group" aria-label="Para quién"></div>
+    <div class="row" id="type" role="group" aria-label="Tipo de producto"></div>
+  </div>
+</div>
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<script>
+/* Número de WhatsApp del vendedor con indicativo de país, solo dígitos (ej. 573001234567). Vacío: el cliente elige el contacto. */
+const WHATSAPP="";
+const TYPE_LABEL={conjunto:"Conjuntos",pulsera:"Pulseras",cadena:"Cadenas",anillo:"Anillos",candonga:"Candongas y topos",tobillera:"Tobilleras",dije:"Dijes",religioso:"Religiosos",otros:"Otros"};
+const $=id=>document.getElementById(id);
+const fmt=n=>"$"+Math.round(n).toLocaleString("es-CO");
+let DATA=[],S={gender:"all",type:"all",q:""};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function wa(x){
+  const t=`Hola, quiero este producto:\n${x.n}\nCód. ${x.id} · ${fmt(x.p)}`;
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+}
+function chips(el,key,opts){
+  el.innerHTML="";
+  for(const [v,l] of opts){
+    const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;
+    b.setAttribute("aria-pressed",String(S[key]===v));
+    b.onclick=()=>{S[key]=v;chips(el,key,opts);render()};el.appendChild(b);
+  }
+}
+function render(){
+  const q=norm(S.q.trim());
+  const a=DATA.filter(x=>(S.gender==="all"||x.g===S.gender||(S.gender!=="unisex"&&x.g==="unisex"))&&(S.type==="all"||x.t===S.type)&&(!q||norm(x.n).includes(q)||String(x.id).includes(q)));
+  $("count").textContent=a.length+(a.length===1?" producto":" productos");
+  const grid=$("grid");grid.innerHTML="";
+  if(!a.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">No hay productos con esos filtros.</div>';return}
+  for(const x of a){
+    const c=document.createElement("article");c.className="card";
+    const img=x.s!=null?`<div class="ph" role="img" aria-label="${x.n.replace(/"/g,"")}" style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"></div>`:`<div class="ph" role="img" aria-label="Sin foto"></div>`;
+    c.innerHTML=`${img}<div class="body"><div class="nm"></div><div class="code">Cód. ${x.id}</div><div class="price">${fmt(x.p)}</div><a class="wa" target="_blank" rel="noopener" href="${wa(x)}">Pedir por WhatsApp</a></div>`;
+    c.querySelector(".nm").textContent=x.n;
+    grid.appendChild(c);
+  }
+}
+fetch("data.json").then(r=>r.json()).then(j=>{
+  DATA=j;
+  chips($("gender"),"gender",[["all","Todos"],["mujer","Mujer"],["hombre","Hombre"]]);
+  const counts={};DATA.forEach(x=>counts[x.t]=(counts[x.t]||0)+1);
+  chips($("type"),"type",[["all","Todo"],...Object.keys(TYPE_LABEL).filter(k=>counts[k]).map(k=>[k,TYPE_LABEL[k]])]);
+  $("q").addEventListener("input",e=>{S.q=e.target.value;render()});
+  render();
+}).catch(()=>{$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">No se pudo cargar el catálogo.</div>'});
+</script>
+</body>
+</html>
