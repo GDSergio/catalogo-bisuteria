@@ -120,6 +120,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script>
 /* Número de WhatsApp del vendedor con indicativo de país, solo dígitos (ej. 573001234567). Vacío: el cliente elige el contacto. */
 const WHATSAPP="573146484815";
+/* URL de la API de pedidos (ej. https://api.tudominio.com). Vacío: el pedido solo se envía por WhatsApp. */
+const API_URL="";
 const TYPE_LABEL={conjunto:"Conjuntos",pulsera:"Pulseras",cadena:"Cadenas",anillo:"Anillos",candonga:"Candongas y topos",tobillera:"Tobilleras",dije:"Dijes",religioso:"Religiosos",otros:"Otros"};
 const $=id=>document.getElementById(id);
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-CO");
@@ -164,10 +166,10 @@ function renderLines(){
   }
   $("tot").textContent=fmt(totals().t);
 }
-function orderMessage(f){
-  const ref=Date.now().toString(36).slice(-5).toUpperCase();
+function orderMessage(f,apiRef){
+  const ref=apiRef||Date.now().toString(36).slice(-5).toUpperCase();
   const lines=Object.keys(CART).filter(id=>byId(id)).map(id=>{const x=byId(id);return `• ${CART[id]} x ${x.n} (Cód. ${x.id}) — ${fmt(x.p)} c/u = ${fmt(x.p*CART[id])}`});
-  return [`*NUEVO PEDIDO #${ref}*`,"",`Cliente: ${f.name}`,`Celular: ${f.phone}`,`Departamento: ${f.dep}`,`Ciudad: ${f.city}`,`Dirección: ${f.addr}`,f.hood?`Barrio: ${f.hood}`:"",f.note?`Notas: ${f.note}`:"","","*Productos*",...lines,"",`*Total contra entrega: ${fmt(totals().t)}*`].filter((l,i,a)=>!(l===""&&a[i-1]==="")).join("\n");
+  return [`*NUEVO PEDIDO #${ref}*`,"",`Cliente: ${f.name}`,`Celular: ${f.phone}`,`Departamento: ${f.dep}`,`Ciudad: ${f.city}`,`Dirección: ${f.addr}`,f.hood?`Barrio: ${f.hood}`:"",f.note?`Notas: ${f.note}`:"","",apiRef?"✅ Pedido registrado en el sistema":"","*Productos*",...lines,"",`*Total contra entrega: ${fmt(totals().t)}*`].filter((l,i,a)=>!(l===""&&a[i-1]==="")).join("\n");
 }
 function submitOrder(e){
   e.preventDefault();
@@ -181,7 +183,24 @@ function submitOrder(e){
   else if(f.addr.length<6)err="Escribe la dirección completa.";
   $("err").textContent=err;if(err)return;
   try{localStorage.setItem("datos-cliente-v1",JSON.stringify({name:f.name,phone:f.phone,dep:f.dep,city:f.city,addr:f.addr,hood:f.hood}))}catch(x){}
-  window.location.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage(f))}`;
+  const btn=$("send");btn.disabled=true;btn.textContent="Enviando…";
+  sendToApi(f).then(ref=>{
+    btn.disabled=false;btn.textContent="Enviar pedido por WhatsApp";
+    const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage(f,ref))}`;
+    if(ref){CART={};saveCart();refreshAll();$("cart").close();
+      alert(`¡Pedido #${ref} recibido! Se abrirá WhatsApp para que lo confirmes con nosotros.`)}
+    window.location.href=url;
+  });
+}
+async function sendToApi(f){
+  if(!API_URL)return null;
+  try{
+    const r=await fetch(API_URL+"/api/pedido",{method:"POST",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(12000),
+      body:JSON.stringify({name:f.name,phone:f.phone,dep:f.dep,city:f.city,addr:f.addr,hood:f.hood,note:f.note,web:"",items:Object.keys(CART).map(id=>({id:Number(id),q:CART[id]}))})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok)return j.ref;
+  }catch(e){}
+  return null;
 }
 function initCart(){
   for(const d of DEPS){const o=document.createElement("option");o.value=o.textContent=d;$("f-dep").appendChild(o)}
