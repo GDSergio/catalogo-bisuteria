@@ -305,7 +305,7 @@ footer .logo .wm small{color:var(--gold)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="mono" viewBox="0 0 120 120"><g fill="none" stroke="currentColor"><path d="M60 14 19 104" stroke-width="1.8"/><path d="M59 14h5l37 90h-8.5Z" fill="currentColor" stroke="none"/><path d="M11 104h18M85 104h24" stroke-width="1.6"/><path d="M35.6 72H51M69 72h17.6" stroke-width="1.6"/><circle cx="60" cy="72" r="9" stroke="var(--ring,currentColor)" stroke-width="1.8"/></g></symbol></svg>
 <a class="skip" href="#main">Saltar al contenido</a>
-<div class="announce">Desde Armenia para toda Colombia</div>
+<div class="announce"><b style="color:var(--gold);font-weight:600">Oro laminado 18K con garantía</b> &nbsp;·&nbsp; Desde Armenia para toda Colombia</div>
 <header class="site">
   <div class="container">
     <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
@@ -555,7 +555,7 @@ function homeView(){
   const cols=COLS.map(c=>{const items=DATA.filter(c.f);return Object.assign({},c,{r:items.find(d=>d.s!=null),n:items.length})}).filter(c=>c.r);
   view.innerHTML=`
   <section class="hero"><div class="container">
-    <div class="hero-t"><p class="eyebrow">Joyería en oro laminado</p><h1>La elegancia <em>tiene nombre.</em></h1><p class="hero-p">Descubre joyas que reflejan tu esencia y acompañan tus mejores momentos.</p>
+    <div class="hero-t"><p class="eyebrow">Oro laminado 18K con garantía</p><h1>La elegancia <em>tiene nombre.</em></h1><p class="hero-p">Descubre joyas que reflejan tu esencia y acompañan tus mejores momentos.</p>
       <div class="cta"><a class="btn btn-gold" href="#/catalogo">Descubrir colección</a><a class="btn btn-line" href="#/catalogo?o=new" style="color:var(--bg)">Ver novedades</a></div></div>
     ${h?`<figure class="hero-f">${ph(h,"","(min-width:900px) 40vw,90vw").replace('loading="lazy"','loading="eager" fetchpriority="high"')}<figcaption>Desde Armenia, Quindío</figcaption><span class="vt" aria-hidden="true">ALANNA · JOYERÍA</span></figure>`:""}
   </div></section>
