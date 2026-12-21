@@ -1,244 +1,421 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kyrah · Joyería</title>
-<meta name="description" content="Kyrah: joyería con carácter. Conjuntos, cadenas, pulseras, anillos y candongas para mujer y hombre. Envío gratis a todo el país y pago contra entrega.">
-<meta name="theme-color" content="#000000">
+<title>DORALMA | Joyería en oro laminado 18K Colombia</title>
+<meta name="description" content="Descubre cadenas, pulseras, anillos y conjuntos en oro laminado 18K. Envío gratis según cobertura y pago contra entrega en Colombia.">
+<meta name="keywords" content="oro laminado 18k Colombia, joyería Colombia, pulseras oro laminado, cadenas oro laminado, joyería para hombre y mujer">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://kyrah.websgd.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="DORALMA">
+<meta property="og:title" content="DORALMA | Joyería en oro laminado 18K Colombia">
+<meta property="og:description" content="Cadenas, pulseras, anillos y conjuntos. Envío gratis según cobertura y pago contra entrega en Colombia.">
+<meta property="og:url" content="https://kyrah.websgd.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DORALMA","url":"https://kyrah.websgd.com/","slogan":"Brilla a tu manera.","contactPoint":{"@type":"ContactPoint","telephone":"+573146484815","contactType":"customer service","availableLanguage":"es"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
-/* Kyrah: pocas cosas por pantalla. Oro solo en nombre, filtro activo y acciones; precios en marfil */
 :root{
-  --bg:#000; --surface:#151515; --ink:#f2ecde; --muted:#8f897b; --line:#242424;
-  --gold:#c9a45c; --gold-hi:#e2c88a; --on-gold:#000;
-  --display:"Bodoni Moda",Didot,Georgia,serif; --body:"Instrument Sans",system-ui,sans-serif;
-  --ease-out:cubic-bezier(.23,1,.32,1);
-  color-scheme:dark;
+  --ink:#101010; --gold:#C9A66B; --gold-2:#D4B574; --gold-dark:#B08D57;
+  --bg:#F8F5EF; --surface:#fff; --text:#171717; --muted:#6B6257; --line:#E4DDD2;
+  --ok:#28784F; --err:#B94040; --wa:#25D366;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Manrope",system-ui,sans-serif;
+  --r:8px; --max:1440px; --ease:cubic-bezier(.23,1,.32,1);
+  --shadow:0 6px 24px rgba(16,16,16,.08);
 }
 *{box-sizing:border-box}
-html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));-webkit-font-smoothing:antialiased}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
 button,a,select,[role=button]{touch-action:manipulation}
-button{-webkit-user-select:none;user-select:none}
-.bar{color:var(--gold);text-align:center;font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
-header{max-width:1100px;margin:0 auto;padding:44px 20px 8px}
-h1{margin:0;padding:.04em .08em .16em 0;font:italic 600 clamp(64px,17vw,120px)/1 var(--display);font-variation-settings:"opsz" 18;letter-spacing:-.025em;color:var(--gold);animation:reveal 1.1s cubic-bezier(.7,0,.2,1) both}
-@keyframes reveal{from{clip-path:inset(-20% 100% -30% -10%)}to{clip-path:inset(-20% -10% -30% -10%)}}
-.sub{margin:6px 0 0;font:italic 400 20px/1.3 var(--display);color:var(--muted)}
-.tools{max-width:1100px;margin:36px auto 0;padding:0 20px;display:flex;gap:14px;align-items:center}
-input[type=search]{flex:1;min-width:0;padding:12px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:inherit;font:16px var(--body);-webkit-appearance:none;appearance:none}
-input[type=search]::placeholder{color:#6d675b}
-input[type=search]:focus{border-bottom-color:var(--gold)}
-select#gender{flex:none;padding:12px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:16px var(--body)}
-select#gender option{background:#000}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.filters{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);margin-top:10px;border-bottom:1px solid var(--line)}
-.filters .in{max-width:1100px;margin:0 auto;padding:0 20px}
-.row{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.chip{flex:none;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:12px 0 10px;font:inherit;cursor:pointer;min-height:46px;transition:color .15s ease}
-.chip[aria-pressed=true]{color:var(--gold-hi);border-bottom-color:var(--gold)}
-main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
-.count{display:none}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 26px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:58px 32px}}
-@media(min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:66px 36px}}
-.ph{width:100%;aspect-ratio:1;background-color:var(--surface);background-size:800% 800%;background-repeat:no-repeat;display:block}
-.empty{padding:40px 0;text-align:center;color:var(--muted)}
-.add{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;background:transparent;color:var(--gold-hi);font:300 26px/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0 0 3px;transition:transform .16s var(--ease-out),background .16s ease}
-.add:active{transform:scale(.94)}
-.step{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--gold);color:var(--on-gold);border-radius:22px;overflow:hidden}
-.step button{width:48px;height:44px;border:0;background:none;color:var(--on-gold);font:500 22px/1 var(--body);cursor:pointer}
-.step b{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px}
-#cartbar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:8;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--gold);color:var(--on-gold);border:0;border-radius:28px;padding:16px 22px;font:inherit;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.8);cursor:pointer;max-width:560px;margin:0 auto;transition:transform .16s var(--ease-out)}
-#cartbar:active{transform:scale(.98)}
-#cartbar.on{display:flex}
-dialog{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--bg);color:var(--ink);width:calc(100% - 24px);max-width:560px;max-height:92vh;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.82)}
-.sheet{padding:26px 20px;display:grid;gap:16px}
-.sheet h2{font:italic 500 34px/1 var(--display);margin:0;color:var(--gold)}
-.line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.line .ph{width:56px;height:56px}
-.line .t{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
-.line .m{font-size:12px;color:var(--muted)}
-.line .step{flex:none;width:112px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:22px}
-.line .step button{color:var(--ink);height:40px}
-.ship,.total{display:flex;justify-content:space-between;align-items:baseline}
-.ship{font-size:14px;color:var(--muted)}
-.ship b{color:var(--ink);font-weight:500}
-.total{font-weight:500;padding-top:14px;border-top:1px solid var(--line)}
-.total #tot{font:500 30px/1 var(--display);color:var(--ink)}
-.form{display:grid;gap:14px}
-.form label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
-.form input,.form select,.form textarea{width:100%;padding:13px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:16px var(--body)}
-.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--gold)}
-.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:420px){.form .two{grid-template-columns:1fr}}
-.err{color:#ff9d92;font-size:13px;min-height:18px}
-.send{border:0;border-radius:28px;background:var(--gold);color:var(--on-gold);font:inherit;font-weight:600;padding:15px;min-height:54px;cursor:pointer;transition:transform .16s var(--ease-out)}
-.send:active{transform:scale(.98)}
-.send:disabled{opacity:.6}
-.ghost{border:1px solid var(--line);border-radius:28px;background:none;color:var(--ink);font:inherit;padding:12px;cursor:pointer}
-.hint{font-size:12px;color:var(--muted);margin:0}
-footer{max-width:1100px;margin:0 auto;padding:20px 20px 36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-footer b{font:italic 500 30px/1 var(--display);color:var(--gold);display:block;margin-bottom:6px}
+button{font:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+@media(min-width:900px){.container{padding:0 40px}}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;letter-spacing:-.01em;text-wrap:balance;font-variant-numeric:lining-nums}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.1}
+.lead{color:var(--muted);max-width:56ch}
 
-/* Vitrina: foto en arco con marco, etiqueta colgante, destello. Todo se juega una sola vez al aparecer */
-.card{display:flex;flex-direction:column;align-items:stretch}
-.stage{position:relative;margin:0 7px}
-.frame{position:absolute;inset:-7px -7px -7px -7px;border:1px solid rgba(201,164,92,.38);border-radius:50% 50% 8px 8px / 34% 34% 8px 8px;pointer-events:none;transition:border-color .25s ease}
-.card.in .frame{border-color:var(--gold)}
-.art{position:relative;overflow:hidden;border-radius:50% 50% 4px 4px / 34% 34% 4px 4px;background:var(--surface);isolation:isolate}
-.art .ph{transition:transform .6s var(--ease-out)}
-.spot,.glint{position:absolute;inset:0;pointer-events:none}
-.spot{opacity:0;background:radial-gradient(150px circle at var(--mx,50%) var(--my,50%),rgba(226,200,138,.3),transparent 70%);transition:opacity .25s ease}
-.glint{background:linear-gradient(105deg,transparent 38%,rgba(255,243,210,.6) 50%,transparent 62%);transform:translateX(-130%)}
-.tag{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);transform-origin:50% -14px;background:#000;border:1px solid var(--gold);border-radius:3px;padding:6px 14px 6px 24px;font:500 18px/1 var(--display);color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
-.tag::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;border:1px solid var(--gold)}
-.nm{margin-top:34px;text-align:center;font-size:14px;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
-.act{display:flex;justify-content:center;min-height:44px;margin-top:10px}
-.act .step{flex:none;width:132px}
-.spark{position:fixed;z-index:20;width:8px;height:8px;background:var(--gold-hi);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none}
-@keyframes unveil{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-@keyframes glint{to{transform:translateX(130%)}}
-@keyframes hang{0%{opacity:0;transform:translateX(-50%) rotate(-9deg)}18%{opacity:1}38%{transform:translateX(-50%) rotate(5deg)}62%{transform:translateX(-50%) rotate(-2.5deg)}82%{transform:translateX(-50%) rotate(1deg)}100%{opacity:1;transform:translateX(-50%) rotate(0)}}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:no-preference){
-  .card.pre .art{clip-path:inset(100% 0 0 0)}
-  .card.pre .frame,.card.pre .tag{opacity:0}
-  .card.seen .art{animation:unveil .7s cubic-bezier(.77,0,.175,1) var(--d,0ms) both}
-  .card.seen .frame{animation:fadein .5s ease var(--d,0ms) both}
-  .card.seen .glint{animation:glint .9s ease-out calc(var(--d,0ms) + 450ms) both}
-  .card.seen .tag{animation:hang 1.1s ease-out calc(var(--d,0ms) + 500ms) both}
+/* Anuncio y cabecera */
+.announce{background:var(--ink);color:var(--bg);text-align:center;font-size:13px;padding:9px 12px;letter-spacing:.01em}
+.site{position:sticky;top:0;z-index:30;background:rgba(248,245,239,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site .container{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;height:68px}
+.logo{font:600 27px/1 var(--display);letter-spacing:.2em;text-decoration:none;color:var(--ink);justify-self:center}
+.burger{display:inline-grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);margin-left:-10px}
+.nav{display:none}
+.nav a{text-decoration:none;font-weight:500;padding:8px 2px;border-bottom:2px solid transparent;color:var(--text)}
+.nav a[aria-current=page]{border-bottom-color:var(--gold)}
+.actions{display:flex;gap:2px;justify-self:end}
+.iconbtn{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);border-radius:50%}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--bg);font:700 11px/18px var(--body);text-align:center}
+.badge:empty,.badge[data-n="0"]{display:none}
+.mnav{display:none;border-top:1px solid var(--line);background:var(--bg)}
+.mnav.on{display:block}
+.mnav a{display:block;padding:15px 20px;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
+.sbar{display:none;border-top:1px solid var(--line);background:var(--bg)}
+.sbar.on{display:block}
+.sbar form{display:flex;gap:10px;padding:12px 0}
+.sbar input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:16px var(--body)}
+@media(min-width:900px){
+  .site .container{grid-template-columns:1fr auto 1fr}
+  .burger{display:none}.logo{justify-self:start;grid-column:1;font-size:30px}
+  .nav{display:flex;gap:30px;justify-self:center;grid-column:2}
+  .actions{grid-column:3}.mnav{display:none!important}
 }
-@media(hover:hover) and (pointer:fine){
-  .art:hover .ph{transform:scale(1.06)}
-  .art:hover .spot{opacity:1}
-  .chip:hover{color:var(--ink)}
-  .add:hover{background:var(--gold);color:var(--on-gold)}
-  .ghost:hover{border-color:var(--gold)}
-}
-@media(prefers-reduced-motion:reduce){h1{animation:none}*{transition:none!important}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 22px;border-radius:var(--r);border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:transform .16s var(--ease),background .2s,color .2s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn-line{background:transparent;color:inherit;border-color:currentColor}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:#06260f}
+.btn-block{width:100%}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#2a2a2a}.btn-gold:hover{background:var(--gold-2)}.btn-line:hover{background:rgba(201,166,107,.14)}.btn-wa:hover{background:#3ee07b}}
+
+/* Hero */
+.hero{background:var(--ink);color:var(--bg)}
+.hero .container{display:grid;gap:34px;padding-top:44px;padding-bottom:52px}
+.hero h1{font-size:clamp(46px,9vw,92px);line-height:.98;color:var(--bg)}
+.hero p{color:#cfc7b8;font-size:17px;max-width:44ch;margin:18px 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mosaic>*{border-radius:var(--r);overflow:hidden;aspect-ratio:1}
+.mosaic .note{background:var(--gold);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;font:600 22px/1.1 var(--display)}
+.mosaic .note small{font:500 12px/1.4 var(--body);margin-top:6px}
+@media(min-width:900px){.hero .container{grid-template-columns:1.05fr 1fr;align-items:center;padding-top:72px;padding-bottom:80px;gap:60px}}
+
+/* Secciones */
+.sec{padding:64px 0}
+.sec.white{background:#fff}.sec.dark{background:var(--ink);color:var(--bg)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.sec.dark .lead{color:#cfc7b8}
+.trust{display:grid;gap:14px;padding:28px 0}
+.trust div{display:flex;gap:14px;align-items:flex-start}
+.trust .ico{width:26px;height:26px;color:var(--gold-dark);margin-top:2px}
+.trust b{display:block;font-weight:600}.trust span{color:var(--muted);font-size:14px}
+@media(min-width:760px){.trust{grid-template-columns:repeat(3,1fr);gap:32px;padding:36px 0}}
+
+/* Categorías */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(min-width:1000px){.cats{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.cat{text-decoration:none;display:block;text-align:center}
+.cat .ph{border-radius:var(--r);background-color:var(--bg)}
+.cat b{display:block;margin-top:10px;font-weight:600;font-size:14px;line-height:1.25}
+.cat small{color:var(--muted)}
+
+/* Rejilla y tarjetas */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.media{display:grid;place-items:center;aspect-ratio:4/5;background:#fff;overflow:hidden;text-decoration:none}
+.media .ph{width:100%;transition:transform .5s var(--ease)}
+.card .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .nm{font-size:14px;line-height:1.35;font-weight:500;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-height:2.7em}
+.price{font:700 17px/1.2 var(--body);font-variant-numeric:tabular-nums}
+.price small{font-weight:500;color:var(--muted);font-size:11px;margin-left:4px}
+.card .act{margin-top:auto;padding-top:6px}
+.card .more{font-size:13px;color:var(--muted);text-align:center;padding:8px 0 2px}
+.card .btn{width:100%;min-height:44px;padding:10px 12px;font-size:14px}
+.stepper{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--ink);border-radius:var(--r);min-height:44px;overflow:hidden;background:#fff}
+.stepper button{width:48px;height:44px;border:0;background:none;color:var(--ink);display:grid;place-items:center}
+.stepper b{font-weight:700;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){.card:hover .media .ph{transform:scale(1.04)}}
+.ph{width:100%;aspect-ratio:1;background-color:#f1ede5;background-size:800% 800%;background-repeat:no-repeat;display:block}
+.ph.nophoto{display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:8px;background-image:none}
+
+/* Colecciones */
+.cols{display:grid;gap:18px}
+@media(min-width:700px){.cols{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.cols{grid-template-columns:repeat(4,1fr)}}
+.col{display:flex;flex-direction:column;background:#1b1b1b;border:1px solid #2c2a26;border-radius:var(--r);overflow:hidden;text-decoration:none}
+.col .ph{border-radius:0}
+.col div{padding:18px 18px 22px}
+.col h3{font-size:32px;color:var(--bg)}
+.col small{color:var(--gold);font-weight:600}
+.col p{color:#cfc7b8;margin:6px 0 14px}
+.col span{color:var(--bg);font-weight:600;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+/* Marca, FAQ */
+.about{display:grid;gap:20px;max-width:760px}
+.about p{font-size:18px;color:var(--muted);margin:0}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+details summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:22px;line-height:1;color:var(--gold-dark)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--muted);max-width:70ch}
+.faq{max-width:820px}
+
+/* Catálogo */
+.pagehead{padding:40px 0 18px}
+.pagehead h1{font-size:clamp(36px,6vw,56px)}
+.tools{display:grid;gap:12px;margin-bottom:18px}
+.tools .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:900px){.tools{grid-template-columns:1.4fr 1fr 1fr 1fr}.tools .row2{display:contents}}
+.tools select,.tools input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--text);font:16px var(--body);min-height:46px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--text);padding:9px 16px;border-radius:999px;min-height:44px;font-weight:500;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--muted);font-size:14px;margin:0 0 18px}
+.loadmore{display:flex;justify-content:center;padding:36px 0 56px}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+
+/* Detalle */
+.crumbs{font-size:13px;color:var(--muted);padding:20px 0 14px}
+.crumbs a{text-decoration:none}
+.pd{display:grid;gap:26px;padding-bottom:40px}
+.pd-media{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;max-width:560px}
+.pd-info h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:4px 0 12px}
+.pd-code{color:var(--muted);font-size:13px;margin:0}
+.pd-price{font:700 30px/1.1 var(--body);margin:0 0 18px}
+.pd-price small{font-size:13px;color:var(--muted);font-weight:500}
+.facts{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts span{color:var(--muted)}
+.pd .stack{display:grid;gap:10px;max-width:420px}
+.pd .stack .btn{min-height:50px}
+.related{padding:30px 0 60px}
+.related h2{font-size:34px;margin-bottom:22px}
+@media(min-width:900px){.pd{grid-template-columns:minmax(0,520px) 1fr;gap:56px;align-items:start}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;align-items:center}
+.sticky .price{font-size:19px}
+.sticky .btn{min-height:48px}
+@media(min-width:900px){.sticky{display:none}}
+body.hassticky{padding-bottom:84px}
+
+/* Carrito */
+dialog#cart{position:fixed;inset:0 0 0 auto;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;padding:0;background:#fff;color:var(--text);overflow:auto}
+@media(min-width:700px){dialog#cart{width:min(460px,100%)}}
+dialog#cart[open]{animation:drawer .26s var(--ease)}
+@keyframes drawer{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+dialog::backdrop{background:rgba(16,16,16,.55)}
+.chead{position:sticky;top:0;z-index:2;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+.chead h2{font-size:30px}
+.cbody{padding:8px 20px 28px;display:grid;gap:14px}
+.line{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .ph{border-radius:6px}
+.line .t{font-size:14px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
+.line .m{font-size:12px;color:var(--muted);margin:2px 0 8px}
+.line .ctl{display:flex;align-items:center;gap:12px}
+.line .stepper{width:116px}
+.line .rm{border:0;background:none;color:var(--muted);display:inline-flex;align-items:center;gap:4px;font-size:13px;min-height:44px;padding:0 4px}
+.sum{display:grid;gap:8px;padding:6px 0}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-weight:700;font-size:20px;padding-top:10px;border-top:1px solid var(--line)}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:500}
+.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;color:var(--text);font:16px var(--body)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.form .two{grid-template-columns:1fr}}
+.err{color:var(--err);font-size:13px;min-height:18px}
+.hint{font-size:12px;color:var(--muted);margin:0}
+.emptycart{padding:40px 0;text-align:center;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:var(--r);box-shadow:var(--shadow);z-index:60;transition:opacity .2s,transform .2s var(--ease);font-weight:500;display:flex;gap:14px;align-items:center}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:none;color:var(--gold);font-weight:700;padding:6px 0}
+body.hassticky #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* Pie */
+footer{background:var(--ink);color:#cfc7b8;padding:56px 0 30px}
+footer .cols4{display:grid;gap:32px}
+@media(min-width:800px){footer .cols4{grid-template-columns:1.4fr 1fr 1fr}}
+footer .logo{color:var(--bg);display:inline-block}
+footer h3{font:700 14px var(--body);color:var(--bg);margin-bottom:12px;letter-spacing:.02em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{text-decoration:none;display:inline-block;padding:8px 0}
+footer a:hover{color:var(--gold)}
+footer .legal{margin-top:34px;padding-top:20px;border-top:1px solid #2c2a26;font-size:13px}
+.policy{max-width:760px;padding:30px 0 70px}
+.policy h2{font-size:30px;margin:34px 0 8px}
+.policy p{color:var(--muted);margin:0 0 10px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="bar">Envío gratis a todo el país. Pagas cuando recibes.</div>
-<header>
-  <h1>Kyrah</h1>
-  <p class="sub">Joyas para ella y para él.</p>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="announce">Envío gratis en Colombia | Paga al recibir</div>
+<header class="site">
+  <div class="container">
+    <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+    <a class="logo" href="#/" aria-label="DORALMA, inicio">DORALMA</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#/" data-nav="home">Inicio</a><a href="#/catalogo?g=mujer" data-nav="mujer">Mujer</a><a href="#/catalogo?g=hombre" data-nav="hombre">Hombre</a><a href="#/colecciones" data-nav="colecciones">Colecciones</a><a href="#/catalogo" data-nav="catalogo">Catálogo</a>
+    </nav>
+    <div class="actions">
+      <button class="iconbtn" id="sbtn" type="button" aria-label="Buscar" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button class="iconbtn" id="cbtn" type="button" aria-label="Abrir carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" id="cbadge" data-n="0"></span></button>
+    </div>
+  </div>
+  <div class="sbar" id="sbar"><div class="container"><form id="sform" role="search"><input id="sq" type="search" placeholder="Buscar por nombre o código" aria-label="Buscar joyas"><button class="btn" type="submit">Buscar</button></form></div></div>
+  <nav class="mnav" id="mnav" aria-label="Menú móvil"><a href="#/">Inicio</a><a href="#/catalogo?g=mujer">Mujer</a><a href="#/catalogo?g=hombre">Hombre</a><a href="#/colecciones">Colecciones</a><a href="#/catalogo">Catálogo</a></nav>
 </header>
-<div class="tools">
-  <input id="q" type="search" placeholder="Buscar una joya o un código" aria-label="Buscar productos">
-  <select id="gender" aria-label="Para quién"><option value="all">Todos</option><option value="mujer">Mujer</option><option value="hombre">Hombre</option></select>
-</div>
-<div class="filters"><div class="in"><div class="row" id="type" role="group" aria-label="Tipo de joya"></div></div></div>
-<main>
-  <p class="count" id="count"></p>
-  <div class="grid" id="grid"></div>
-</main>
-<footer><b>Kyrah</b>Envíos a todo Colombia. Pagas al recibir.</footer>
-<button id="cartbar" type="button" aria-label="Ver carrito"><span id="cb-n"></span><span>Ver carrito · <span id="cb-t"></span></span></button>
-<dialog id="cart" aria-label="Carrito y datos de envío">
-  <div class="sheet">
-    <h2>Tu pedido</h2>
+
+<main id="main"><div id="view"></div></main>
+
+<footer>
+  <div class="container">
+    <div class="cols4">
+      <div><a class="logo" href="#/">DORALMA</a><p style="max-width:34ch;margin:14px 0 0">Brilla a tu manera. Joyas para ella y para él, con envío gratis en Colombia y pago contra entrega.</p></div>
+      <div><h3>Ayuda</h3><ul><li><a href="#/politicas">Política de privacidad</a></li><li><a href="#/politicas">Términos y condiciones</a></li><li><a href="#/politicas">Política de envíos</a></li><li><a href="#/politicas">Cambios, devoluciones y garantías</a></li></ul></div>
+      <div><h3>Contacto</h3><ul><li><a id="fwa" href="#" rel="noopener">WhatsApp: +57 314 648 4815</a></li><li style="padding:8px 0">Atención por WhatsApp</li></ul></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> DORALMA. Colombia.</div>
+  </div>
+</footer>
+
+<dialog id="cart" aria-label="Carrito de compras">
+  <div class="chead"><h2>Tu carrito</h2><button class="iconbtn" id="cclose" type="button" aria-label="Cerrar carrito"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="cbody">
     <div id="lines"></div>
-    <div class="ship"><span>Envío</span><b>Gratis</b></div>
-    <div class="total"><span>Total a pagar al recibir</span><span id="tot"></span></div>
+    <div class="sum" id="sum"></div>
     <form class="form" id="form" novalidate>
       <label>Nombre completo<input id="f-name" autocomplete="name" required></label>
       <label>Celular (10 dígitos)<input id="f-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="3001234567" required></label>
       <div class="two">
         <label>Departamento<select id="f-dep" autocomplete="address-level1" required><option value="">Elegir…</option></select></label>
-        <label>Ciudad o municipio<input id="f-city" autocomplete="address-level2" required></label>
+        <label>Municipio<input id="f-city" autocomplete="address-level2" required></label>
       </div>
-      <label>Dirección completa<input id="f-addr" autocomplete="street-address" placeholder="Calle, número, casa o apto" required></label>
+      <label>Dirección<input id="f-addr" autocomplete="street-address" placeholder="Calle, número, casa o apto" required></label>
       <label>Barrio<input id="f-hood"></label>
-      <label>Notas para la entrega (opcional)<textarea id="f-note" rows="2"></textarea></label>
+      <label>Notas (opcional)<textarea id="f-note" rows="2"></textarea></label>
       <div class="err" id="err" role="alert"></div>
-      <button class="send" id="send" type="submit">Enviar pedido por WhatsApp</button>
-      <p class="hint">Se abre WhatsApp con tu pedido listo. Te confirmamos por ahí antes de despachar. Pagas al recibir.</p>
+      <button class="btn btn-wa btn-block" id="send" type="submit" style="min-height:52px">Confirmar pedido por WhatsApp</button>
+      <p class="hint">Te confirmaremos tu pedido y los datos de entrega por WhatsApp. Pagas al recibir. Usamos tus datos solo para gestionar y entregar tu pedido.</p>
     </form>
-    <div style="display:flex;gap:8px"><button class="ghost" id="keep" type="button" style="flex:1">Seguir comprando</button><button class="ghost" id="clear" type="button">Vaciar</button></div>
+    <button class="btn btn-line" id="keep" type="button" style="color:var(--ink)">Seguir comprando</button>
   </div>
 </dialog>
+<div id="toast" role="status" aria-live="polite"><span id="toast-t"></span><button type="button" id="toast-b">Ver carrito</button></div>
 
 <script>
-/* Número de WhatsApp del vendedor con indicativo de país, solo dígitos (ej. 573001234567). Vacío: el cliente elige el contacto. */
+/* Número de WhatsApp (con indicativo, solo dígitos) y URL de la API de pedidos. */
 const WHATSAPP="573146484815";
-/* URL de la API de pedidos (ej. https://api.tudominio.com). Vacío: el pedido solo se envía por WhatsApp. */
 const API_URL="https://apibisute.websgd.com";
-const TYPE_LABEL={conjunto:"Conjuntos",pulsera:"Pulseras",cadena:"Cadenas",anillo:"Anillos",candonga:"Candongas y topos",tobillera:"Tobilleras",dije:"Dijes",religioso:"Religiosos",otros:"Otros"};
+const SITE="https://kyrah.websgd.com";
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=n=>"$"+Math.round(n).toLocaleString("es-CO");
-let DATA=[],S={gender:"all",type:"all",q:""};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const CATS=[["conjunto","Conjuntos"],["cadena","Cadenas"],["pulsera","Pulseras"],["anillo","Anillos"],["candonga","Candongas y topos"],["tobillera","Tobilleras"],["dije","Dijes"],["religioso","Religiosos"],["regalo","Regalos"],["otros","Otros"]];
+const CAT_LABEL=Object.fromEntries(CATS);
 const DEPS=["Amazonas","Antioquia","Arauca","Atlántico","Bogotá D.C.","Bolívar","Boyacá","Caldas","Caquetá","Casanare","Cauca","Cesar","Chocó","Córdoba","Cundinamarca","Guainía","Guaviare","Huila","La Guajira","Magdalena","Meta","Nariño","Norte de Santander","Putumayo","Quindío","Risaralda","San Andrés y Providencia","Santander","Sucre","Tolima","Valle del Cauca","Vaupés","Vichada"];
+const COLS=[
+  {k:"imperio",n:"Imperio",d:"Carácter, presencia y estilo.",a:"Hombre",f:x=>x.g==="hombre"||/hombre|caballero/i.test(x.n)},
+  {k:"aura",n:"Aura",d:"Elegancia en cada detalle.",a:"Mujer",f:x=>x.g==="mujer"||/dama|mujer/i.test(x.n)},
+  {k:"devocion",n:"Devoción",d:"Joyas con significado.",a:"Unisex",f:x=>x.t==="religioso"||/guadalupe|benito|virgen|cruz|rosario|divino|santo/i.test(x.n)},
+  {k:"vinculo",n:"Vínculo",d:"Detalles que nos unen.",a:"Parejas",f:x=>/pareja/i.test(x.n)}
+];
+const PRICES=[["all","Todos los precios"],["0-100000","Hasta $100.000"],["100000-130000","$100.000 a $130.000"],["130000-180000","$130.000 a $180.000"],["180000-99999999","Más de $180.000"]];
+const ICON={
+  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>'
+};
+const ic=(n,c="")=>`<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+
+/* Analítica lista: usa Pixel/GA solo si el sitio ya los carga; respeta "No rastrear". Sin IDs inventados. */
+const TRACK_OK=!(navigator.doNotTrack==="1"||navigator.globalPrivacyControl);
+const GA={AddToCart:"add_to_cart",ViewContent:"view_item",InitiateCheckout:"begin_checkout",WhatsAppClick:"whatsapp_click"};
+function track(ev,p){if(!TRACK_OK)return;try{if(window.fbq)window.fbq("track",ev,p||{});if(window.gtag)window.gtag("event",GA[ev]||ev,p||{});(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev},p||{}))}catch(e){}}
+
+/* ---------- Datos ---------- */
+const HIDE=/almohad|limpi|buso|supleme|repelente|ahorrador|eliminador|prelavado|jab.{1,2}n|bioaqua|antiedad|medix/i;
+const BRANDS=/\b(gucci|rolex|cartier|nike|pandora|tiffany|versace|chanel|dior|bvlgari|swarovski)\b/gi;
+function clean(n){
+  let s=n.replace(/\uFFFD/g,"").replace(/\s+/g," ").trim();
+  s=s.replace(BRANDS,"").replace(/\s*\+\s*/g," + ").replace(/(\+\s*){2,}/g,"+ ").replace(/^\s*\+\s*|\s*\+\s*$/g,"");
+  s=s.replace(/\bde\s+de\b/gi,"de").replace(/\s+/g," ").trim();
+  if(s===s.toUpperCase())s=s.toLowerCase().replace(/(^|[\s+(])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase());
+  return s||"Joya";
+}
+const slugify=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);
+function prep(list){
+  return list.filter(x=>!HIDE.test(x.n)).map((x,i)=>{
+    const nm=clean(x.n);let t=x.t;
+    if(t==="otros"){if(/caja|reloj/i.test(x.n))t="regalo";else if(/duo|balin|pulsera/i.test(x.n))t="pulsera"}
+    return Object.assign({},x,{nm,t,slug:slugify(nm),ord:i,hay:norm(nm+" "+x.id)});
+  });
+}
+let DATA=[];
+const byId=id=>DATA.find(x=>x.id===Number(id));
+async function loadCatalog(){
+  if(API_URL){try{const r=await fetch(API_URL+"/api/catalogo",{signal:AbortSignal.timeout(6000)});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}}catch(e){}}
+  return fetch("data.json").then(r=>r.json());
+}
+function ph(x,cls=""){
+  if(x.s==null)return `<div class="ph nophoto ${cls}" role="img" aria-label="Foto no disponible">Foto no disponible</div>`;
+  return `<div class="ph ${cls}" role="img" aria-label="${esc(x.nm)}" style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"></div>`;
+}
+const href=x=>`#/producto/${x.id}-${x.slug}`;
+function pick(n){
+  const order=["conjunto","cadena","pulsera","anillo","conjunto","cadena","pulsera","candonga"],used=new Set(),out=[];
+  for(const t of order){const x=DATA.find(d=>d.t===t&&d.s!=null&&!used.has(d.id));if(x){used.add(x.id);out.push(x)}}
+  for(const x of DATA){if(out.length>=n)break;if(x.s!=null&&!used.has(x.id)){used.add(x.id);out.push(x)}}
+  return out.slice(0,n);
+}
+
+/* ---------- Carrito ---------- */
 let CART={};
 try{CART=JSON.parse(localStorage.getItem("carrito-v1")||"{}")||{}}catch(e){CART={}}
 const saveCart=()=>{try{localStorage.setItem("carrito-v1",JSON.stringify(CART))}catch(e){}};
-const byId=id=>DATA.find(x=>x.id===Number(id));
-function qty(id){return CART[id]||0}
-function setQty(id,q){q=Math.max(0,Math.min(20,q));if(q)CART[id]=q;else delete CART[id];saveCart();refreshAll()}
+const qty=id=>CART[id]||0;
 function totals(){let n=0,t=0;for(const id in CART){const x=byId(id);if(x){n+=CART[id];t+=CART[id]*x.p}}return{n,t}}
-function spriteStyle(x){return x.s!=null?`style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"`:""}
-function actHtml(x){
-  const q=qty(x.id);
-  return q?`<div class="step"><button type="button" data-d="-1" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" data-d="1" aria-label="Agregar uno">+</button></div>`
-          :`<button class="add" type="button" aria-label="Agregar al carrito">+</button>`;
+let toastT;
+function toast(msg,withCart){
+  $("toast-t").textContent=msg;$("toast-b").style.display=withCart?"":"none";$("toast").classList.add("on");
+  clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),2600);
 }
-function bindAct(el,x){
-  el.innerHTML=actHtml(x);const cd=el.closest(".card");if(cd)cd.classList.toggle("in",qty(x.id)>0);
-  const add=el.querySelector(".add");if(add)add.onclick=()=>{burst(add);setQty(x.id,1)};
-  el.querySelectorAll(".step button").forEach(b=>b.onclick=()=>{if(b.dataset.d==="1")burst(b);setQty(x.id,qty(x.id)+Number(b.dataset.d))});
+function setQty(id,q,quiet){
+  q=Math.max(0,Math.min(20,q));const was=qty(id);
+  if(q)CART[id]=q;else delete CART[id];saveCart();refreshAll();
+  if(q>was&&!quiet){const x=byId(id);track("AddToCart",{content_ids:[String(id)],content_name:x?x.nm:"",value:x?x.p:0,currency:"COP"});toast("Agregado al carrito",true)}
+}
+function actHtml(id){
+  const q=qty(id);
+  return q?`<div class="stepper"><button type="button" data-a="dec" aria-label="Quitar uno">${ic("minus")}</button><b aria-live="polite">${q}</b><button type="button" data-a="inc" aria-label="Agregar uno">${ic("plus")}</button></div>`
+          :`<button class="btn" type="button" data-a="add">Agregar al carrito</button>`;
 }
 function refreshAll(){
-  document.querySelectorAll(".card[data-id]").forEach(c=>{const x=byId(c.dataset.id);if(x)bindAct(c.querySelector(".act"),x)});
-  const {n,t}=totals();
-  $("cartbar").classList.toggle("on",n>0);
-  $("cb-n").textContent=n+(n===1?" producto":" productos");$("cb-t").textContent=fmt(t);
+  document.querySelectorAll(".act[data-id]").forEach(e=>{e.innerHTML=actHtml(e.dataset.id)});
+  const {n}=totals();const b=$("cbadge");b.textContent=n||"";b.dataset.n=n;
+  $("cbtn").setAttribute("aria-label",n?`Abrir carrito, ${n} ${n===1?"producto":"productos"}`:"Abrir carrito");
   if($("cart").open)renderLines();
 }
 function renderLines(){
-  const box=$("lines");box.innerHTML="";
-  const ids=Object.keys(CART).filter(id=>byId(id));
-  if(!ids.length){box.innerHTML='<p class="hint">Tu carrito está vacío.</p>';$("tot").textContent=fmt(0);return}
-  for(const id of ids){
-    const x=byId(id),row=document.createElement("div");row.className="line";
-    row.innerHTML=`<div class="ph" role="img" aria-label="" ${spriteStyle(x)}></div><div><div class="t"></div><div class="m">Cód. ${x.id} · ${fmt(x.p)} c/u</div></div><div class="step"><button type="button" aria-label="Quitar uno">−</button><b>${CART[id]}</b><button type="button" aria-label="Agregar uno">+</button></div>`;
-    row.querySelector(".t").textContent=x.n;
-    const [m,pl]=row.querySelectorAll(".step button");
-    m.onclick=()=>setQty(x.id,qty(x.id)-1);pl.onclick=()=>setQty(x.id,qty(x.id)+1);
-    box.appendChild(row);
-  }
-  $("tot").textContent=fmt(totals().t);
+  const box=$("lines"),ids=Object.keys(CART).filter(id=>byId(id));
+  if(!ids.length){box.innerHTML='<p class="emptycart">Tu carrito está vacío.</p>';$("sum").innerHTML="";$("form").style.display="none";return}
+  $("form").style.display="";
+  box.innerHTML=ids.map(id=>{const x=byId(id);return `<div class="line" data-id="${x.id}">${ph(x)}<div><div class="t">${esc(x.nm)}</div><div class="m">Cód. ${x.id} · ${fmt(x.p)}</div><div class="ctl"><div class="stepper"><button type="button" data-a="dec" aria-label="Quitar uno">${ic("minus")}</button><b>${CART[id]}</b><button type="button" data-a="inc" aria-label="Agregar uno">${ic("plus")}</button></div><button class="rm" type="button" data-a="rm">${ic("trash")} Quitar</button></div></div></div>`}).join("");
+  const t=totals().t;
+  $("sum").innerHTML=`<div><span>Subtotal</span><span>${fmt(t)}</span></div><div><span>Envío</span><span>Gratis</span></div><div class="tot"><span>Total a pagar al recibir</span><span>${fmt(t)}</span></div>`;
 }
-function orderMessage(f,apiRef){
-  const ref=apiRef||Date.now().toString(36).slice(-5).toUpperCase();
-  const lines=Object.keys(CART).filter(id=>byId(id)).map(id=>{const x=byId(id);return `• ${CART[id]} x ${x.n} (Cód. ${x.id}) — ${fmt(x.p)} c/u = ${fmt(x.p*CART[id])}`});
-  return [`*NUEVO PEDIDO #${ref}*`,"",`Cliente: ${f.name}`,`Celular: ${f.phone}`,`Departamento: ${f.dep}`,`Ciudad: ${f.city}`,`Dirección: ${f.addr}`,f.hood?`Barrio: ${f.hood}`:"",f.note?`Notas: ${f.note}`:"","",apiRef?"✅ Pedido registrado en el sistema":"","*Productos*",...lines,"","Envío: Gratis",`*Total contra entrega: ${fmt(totals().t)}*`].filter((l,i,a)=>!(l===""&&a[i-1]==="")).join("\n");
-}
-function submitOrder(e){
-  e.preventDefault();
-  const f={name:$("f-name").value.trim(),phone:$("f-phone").value.replace(/\D/g,""),dep:$("f-dep").value,city:$("f-city").value.trim(),addr:$("f-addr").value.trim(),hood:$("f-hood").value.trim(),note:$("f-note").value.trim()};
-  let err="";
-  if(!totals().n)err="Agrega al menos un producto.";
-  else if(f.name.length<3||!f.name.includes(" "))err="Escribe tu nombre y apellido.";
-  else if(!/^3\d{9}$/.test(f.phone))err="El celular debe tener 10 dígitos y empezar por 3.";
-  else if(!f.dep)err="Elige el departamento.";
-  else if(f.city.length<2)err="Escribe la ciudad o municipio.";
-  else if(f.addr.length<6)err="Escribe la dirección completa.";
-  $("err").textContent=err;if(err)return;
-  try{localStorage.setItem("datos-cliente-v1",JSON.stringify({name:f.name,phone:f.phone,dep:f.dep,city:f.city,addr:f.addr,hood:f.hood}))}catch(x){}
-  const btn=$("send");btn.disabled=true;btn.textContent="Enviando…";
-  sendToApi(f).then(ref=>{
-    btn.disabled=false;btn.textContent="Enviar pedido por WhatsApp";
-    const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage(f,ref))}`;
-    if(ref){CART={};saveCart();refreshAll();$("cart").close();
-      alert(`¡Pedido #${ref} recibido! Se abrirá WhatsApp para que lo confirmes con nosotros.`)}
-    window.location.href=url;
-  });
+function openCart(){renderLines();$("err").textContent="";if(!$("cart").open){$("cart").showModal();track("InitiateCheckout",{value:totals().t,currency:"COP",num_items:totals().n})}}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;
+  const host=b.closest("[data-id]");if(!host)return;const id=Number(host.dataset.id),a=b.dataset.a;
+  if(a==="add")setQty(id,1);else if(a==="inc")setQty(id,qty(id)+1);else if(a==="dec")setQty(id,qty(id)-1);else if(a==="rm")setQty(id,0,true);
+  else if(a==="buy"){if(!qty(id))setQty(id,1,true);track("AddToCart",{content_ids:[String(id)],currency:"COP"});openCart()}
+});
+$("cbtn").onclick=openCart;$("toast-b").onclick=()=>{$("toast").classList.remove("on");openCart()};
+$("cclose").onclick=$("keep").onclick=()=>$("cart").close();
+$("cart").addEventListener("click",e=>{if(e.target===$("cart"))$("cart").close()});
+
+function orderMessage(f,ref){
+  const r=ref||Date.now().toString(36).slice(-5).toUpperCase();
+  const lines=Object.keys(CART).filter(id=>byId(id)).map(id=>{const x=byId(id);return `• ${CART[id]} x ${x.nm} (Cód. ${x.id}) — ${fmt(x.p)} c/u = ${fmt(x.p*CART[id])}`});
+  return [`*NUEVO PEDIDO #${r}*`,"",`Cliente: ${f.name}`,`Celular: ${f.phone}`,`Departamento: ${f.dep}`,`Ciudad: ${f.city}`,`Dirección: ${f.addr}`,f.hood?`Barrio: ${f.hood}`:"",f.note?`Notas: ${f.note}`:"","",ref?"✅ Pedido registrado en el sistema":"","*Productos*",...lines,"","Envío: Gratis",`*Total contra entrega: ${fmt(totals().t)}*`].filter((l,i,a)=>!(l===""&&a[i-1]==="")).join("\n");
 }
 async function sendToApi(f){
   if(!API_URL)return null;
@@ -250,96 +427,160 @@ async function sendToApi(f){
   }catch(e){}
   return null;
 }
-function initCart(){
-  for(const d of DEPS){const o=document.createElement("option");o.value=o.textContent=d;$("f-dep").appendChild(o)}
-  try{const k=JSON.parse(localStorage.getItem("datos-cliente-v1")||"null");if(k){$("f-name").value=k.name||"";$("f-phone").value=k.phone||"";$("f-dep").value=k.dep||"";$("f-city").value=k.city||"";$("f-addr").value=k.addr||"";$("f-hood").value=k.hood||""}}catch(e){}
-  for(const id of Object.keys(CART))if(!byId(id))delete CART[id];
-  $("cartbar").onclick=()=>{renderLines();$("err").textContent="";$("cart").showModal()};
-  $("keep").onclick=()=>$("cart").close();
-  $("clear").onclick=()=>{CART={};saveCart();refreshAll();$("cart").close()};
-  $("form").addEventListener("submit",submitOrder);
-  $("cart").addEventListener("click",e=>{if(e.target===$("cart"))$("cart").close()});
-  refreshAll();
-}
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-function wa(x){
-  const t=`Hola, quiero este producto:\n${x.n}\nCód. ${x.id} · ${fmt(x.p)}`;
-  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-}
-/* Precios vigentes desde la API; si no responde, usa data.json (copia de respaldo). */
-async function loadCatalog(){
-  if(API_URL){
-    try{
-      const r=await fetch(API_URL+"/api/catalogo",{signal:AbortSignal.timeout(6000)});
-      if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}
-    }catch(e){}
-  }
-  return fetch("data.json").then(r=>r.json());
-}
-function chips(el,key,opts){
-  el.innerHTML="";
-  for(const [v,l] of opts){
-    const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l;
-    b.setAttribute("aria-pressed",String(S[key]===v));
-    b.onclick=()=>{S[key]=v;chips(el,key,opts);if(key==="type")tiles();render()};el.appendChild(b);
-  }
-}
-function setType(v){
-  S.type=v;chips($("type"),"type",TYPE_OPTS);tiles();render();
-}
-function tiles(){
-  const box=$("tiles");if(!box)return;box.innerHTML="";
-  for(const k of Object.keys(TYPE_LABEL)){
-    const x=DATA.find(d=>d.t===k&&d.s!=null);if(!x)continue;
-    const b=document.createElement("button");b.type="button";b.className="tile";b.setAttribute("aria-pressed",String(S.type===k));
-    b.innerHTML=`<div class="ph" role="img" aria-label="" ${spriteStyle(x)}></div><span></span>`;
-    b.querySelector("span").textContent=TYPE_LABEL[k];
-    b.onclick=()=>{setType(S.type===k?"all":k);document.querySelector(".filters").scrollIntoView({behavior:"smooth"})};
-    box.appendChild(b);
-  }
-}
-let TYPE_OPTS=[];
-const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.replace("pre","seen");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:.12}):null;
-function burst(btn){
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  for(let i=0;i<7;i++){
-    const st=document.createElement("i");st.className="spark";st.style.left=cx+"px";st.style.top=cy+"px";document.body.appendChild(st);
-    const a=i/7*Math.PI*2+Math.random()*.6,d=28+Math.random()*24;
-    st.animate([{transform:"translate(-50%,-50%) scale(.4)",opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(1)`,opacity:0}],{duration:520,easing:"cubic-bezier(.23,1,.32,1)"}).onfinish=()=>st.remove();
-  }
-}
-document.addEventListener("pointermove",e=>{
-  if(e.pointerType!=="mouse")return;
-  const a=e.target.closest&&e.target.closest(".art");if(!a)return;
-  const r=a.getBoundingClientRect();a.style.setProperty("--mx",(e.clientX-r.left)+"px");a.style.setProperty("--my",(e.clientY-r.top)+"px");
-},{passive:true});
-function render(){
-  const q=norm(S.q.trim());
-  const a=DATA.filter(x=>(S.gender==="all"||x.g===S.gender||(S.gender!=="unisex"&&x.g==="unisex"))&&(S.type==="all"||x.t===S.type)&&(!q||norm(x.n).includes(q)||String(x.id).includes(q)));
-  $("count").textContent=a.length+(a.length===1?" producto":" productos");
-  const grid=$("grid");grid.innerHTML="";
-  if(!a.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">No hay productos con esos filtros.</div>';return}
-  a.forEach((x,i)=>{
-    const c=document.createElement("article");c.className="card pre";c.style.setProperty("--d",[0,70,125,160][i%4]+"ms");
-    const img=x.s!=null?`<div class="ph" role="img" aria-label="${x.n.replace(/"/g,"")}" style="background-image:url(sp/${x.s}.jpg);background-position:${x.x/7*100}% ${x.y/7*100}%"></div>`:`<div class="ph" role="img" aria-label="Foto no disponible" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;text-align:center;padding:8px">Foto no disponible</div>`;
-    c.dataset.id=x.id;
-    c.innerHTML=`<div class="stage"><div class="frame"></div><div class="art">${img}<div class="spot"></div><div class="glint"></div></div><div class="tag">${fmt(x.p)}</div></div><div class="nm"></div><div class="act"></div>`;
-    c.querySelector(".nm").textContent=x.n;
-    bindAct(c.querySelector(".act"),x);
-    if(io)io.observe(c);else c.classList.replace("pre","seen");
-    grid.appendChild(c);
+function submitOrder(e){
+  e.preventDefault();
+  const f={name:$("f-name").value.trim(),phone:$("f-phone").value.replace(/\D/g,""),dep:$("f-dep").value,city:$("f-city").value.trim(),addr:$("f-addr").value.trim(),hood:$("f-hood").value.trim(),note:$("f-note").value.trim()};
+  let err="";
+  if(!totals().n)err="Agrega al menos un producto.";
+  else if(f.name.length<3||!f.name.includes(" "))err="Escribe tu nombre y apellido.";
+  else if(!/^3\d{9}$/.test(f.phone))err="El celular debe tener 10 dígitos y empezar por 3.";
+  else if(!f.dep)err="Elige el departamento.";
+  else if(f.city.length<2)err="Escribe el municipio.";
+  else if(f.addr.length<6)err="Escribe la dirección completa.";
+  $("err").textContent=err;if(err)return;
+  try{localStorage.setItem("datos-cliente-v1",JSON.stringify({name:f.name,phone:f.phone,dep:f.dep,city:f.city,addr:f.addr,hood:f.hood}))}catch(x){}
+  const btn=$("send");btn.disabled=true;btn.textContent="Enviando…";
+  sendToApi(f).then(ref=>{
+    btn.disabled=false;btn.textContent="Confirmar pedido por WhatsApp";
+    const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage(f,ref))}`;
+    track("WhatsAppClick",{value:totals().t,currency:"COP"});
+    if(ref){CART={};saveCart();refreshAll();$("cart").close();alert(`¡Pedido #${ref} recibido! Se abrirá WhatsApp para que lo confirmes con nosotros.`)}
+    window.location.href=url;
   });
 }
+$("form").addEventListener("submit",submitOrder);
+
+/* ---------- Vistas ---------- */
+const view=$("view");
+const prodCard=x=>`<article class="card"><a class="media" href="${href(x)}" aria-label="Ver ${esc(x.nm)}" tabindex="-1">${ph(x)}</a><div class="body"><a class="nm" href="${href(x)}">${esc(x.nm)}</a><div class="price">${fmt(x.p)}<small>COP</small></div><div class="act" data-id="${x.id}">${actHtml(x.id)}</div><a class="more" href="${href(x)}">Ver detalle</a></div></article>`;
+
+function homeView(){
+  const feat=pick(8),m=feat.slice(0,3);
+  const cats=CATS.map(([k,l])=>{const items=DATA.filter(d=>d.t===k);const r=items.find(d=>d.s!=null);return r?{k,l,n:items.length,r}:null}).filter(Boolean);
+  const cols=COLS.map(c=>{const items=DATA.filter(c.f);return Object.assign({},c,{r:items.find(d=>d.s!=null),n:items.length})}).filter(c=>c.r);
+  view.innerHTML=`
+  <section class="hero"><div class="container">
+    <div><h1>Brilla a tu manera.</h1><p>Joyas en oro laminado 18K para expresar tu esencia y elevar tu estilo.</p>
+      <div class="cta"><a class="btn btn-gold" href="#/catalogo">Explorar colección</a><a class="btn btn-line" href="#/destacados" style="color:var(--bg)">Descubrir novedades</a></div></div>
+    <div class="mosaic" aria-label="Joyas destacadas">${m[0]?ph(m[0]):""}<div class="note">Envío gratis<small>En Colombia, según cobertura. Pagas al recibir.</small></div>${m[1]?ph(m[1]):""}${m[2]?ph(m[2]):""}</div>
+  </div></section>
+  <div class="container"><div class="trust">
+    <div>${ic("truck")}<p style="margin:0"><b>Envío gratis</b><span>En Colombia según cobertura real.</span></p></div>
+    <div>${ic("wallet")}<p style="margin:0"><b>Pago contra entrega</b><span>Recibe tu pedido y paga.</span></p></div>
+    <div>${ic("msg")}<p style="margin:0"><b>Atención personalizada</b><span>Estamos contigo por WhatsApp.</span></p></div></div></div>
+  <section class="sec white"><div class="container"><div class="sec-head"><h2>Compra por categoría</h2></div>
+    <div class="cats">${cats.map(c=>`<a class="cat" href="#/catalogo?t=${c.k}">${ph(c.r)}<b>${esc(c.l)}</b><small>${c.n}</small></a>`).join("")}</div></div></section>
+  <section class="sec" id="destacados"><div class="container"><div class="sec-head"><h2>Joyas que marcan la diferencia</h2><a class="btn btn-line" style="color:var(--ink)" href="#/catalogo">Ver todas las joyas</a></div>
+    <div class="grid">${feat.map(prodCard).join("")}</div></div></section>
+  <section class="sec dark" id="colecciones"><div class="container"><div class="sec-head"><div><h2>Colecciones</h2><p class="lead">Cuatro formas de contar quién eres.</p></div></div>
+    <div class="cols">${cols.map(c=>`<a class="col" href="#/catalogo?col=${c.k}">${ph(c.r)}<div><small>${c.a}</small><h3>${c.n}</h3><p>${c.d}</p><span>Ver colección</span></div></a>`).join("")}</div></div></section>
+  <section class="sec white"><div class="container"><div class="about"><h2>Tu estilo, tu esencia</h2><p>En DORALMA creemos que una joya es una forma de expresar quién eres. Descubre piezas que acompañan tus momentos, reflejan tu personalidad y realzan tu estilo.</p></div></div></section>
+  <section class="sec" id="faq"><div class="container"><h2 style="margin-bottom:24px">Preguntas frecuentes</h2><div class="faq">
+    <details><summary>¿Qué es el oro laminado 18K?</summary><p>Es una técnica en la que una capa de oro de 18K se une, con calor y presión, a un metal base. No es oro macizo: da el acabado dorado a un precio más accesible.</p></details>
+    <details><summary>¿Cómo debo cuidar mis joyas?</summary><p>Evita perfumes, cremas, cloro y agua de mar, y quítatelas para ejercicio o ducha. Límpialas con un paño suave y seco y guárdalas por separado.</p></details>
+    <details><summary>¿Cómo funciona el pago contra entrega?</summary><p>Armas tu carrito, confirmas tu pedido por WhatsApp y pagas cuando lo recibes en tu dirección.</p></details>
+    <details><summary>¿Cuánto tarda en llegar mi pedido?</summary><p>Depende de tu ciudad. Te damos el estimado por WhatsApp cuando confirmamos tu pedido.</p></details>
+    <details><summary>¿Qué garantía tienen las joyas?</summary><p>Si tu joya llega con algún problema, escríbenos por WhatsApp con fotos y revisamos tu caso.</p></details>
+    <details><summary>¿Cómo puedo solicitar un cambio?</summary><p>Escríbenos por WhatsApp apenas recibas tu pedido, con tu número de pedido, y te indicamos cómo proceder.</p></details>
+  </div></div></section>`;
+}
+
+/* Catálogo */
+const S={g:"all",t:"all",price:"all",sort:"rel",q:"",col:"",shown:24};
+function filtered(){
+  const q=norm(S.q.trim()),col=COLS.find(c=>c.k===S.col);
+  let a=DATA.filter(x=>(S.g==="all"||x.g===S.g||x.g==="unisex")&&(S.t==="all"||x.t===S.t)&&(!col||col.f(x))&&(!q||x.hay.includes(q)));
+  if(S.price!=="all"){const [lo,hi]=S.price.split("-").map(Number);a=a.filter(x=>x.p>=lo&&x.p<hi)}
+  if(S.sort==="asc")a.sort((p,q)=>p.p-q.p);else if(S.sort==="desc")a.sort((p,q)=>q.p-p.p);else a.sort((p,q)=>p.ord-q.ord);
+  return a;
+}
+function gridInto(){
+  const a=filtered(),shown=a.slice(0,S.shown);
+  $("count").textContent=a.length+(a.length===1?" joya":" joyas");
+  $("grid").innerHTML=shown.length?shown.map(prodCard).join(""):'<div class="empty" style="grid-column:1/-1">No encontramos joyas con esos filtros. Prueba quitando alguno.</div>';
+  $("more").style.display=a.length>S.shown?"":"none";
+}
+function chipsInto(){
+  const base=[["all","Todas",DATA.length],...CATS.map(([k,l])=>[k,l,DATA.filter(d=>d.t===k).length]).filter(c=>c[2])];
+  $("chips").innerHTML=base.map(([k,l,n])=>`<button class="chip" type="button" data-t="${k}" aria-pressed="${S.t===k}">${esc(l)} <span style="opacity:.6">${n}</span></button>`).join("");
+}
+function catalogView(P){
+  Object.assign(S,{g:P.get("g")||"all",t:P.get("t")||"all",price:"all",sort:"rel",q:P.get("q")||"",col:P.get("col")||"",shown:24});
+  const col=COLS.find(c=>c.k===S.col);
+  view.innerHTML=`<div class="container"><div class="pagehead"><h1>${col?esc(col.n):S.g==="mujer"?"Joyas para mujer":S.g==="hombre"?"Joyas para hombre":"Catálogo"}</h1>${col?`<p class="lead">${esc(col.d)}</p>`:""}</div>
+  <div class="tools"><input id="cq" type="search" placeholder="Buscar por nombre o código" aria-label="Buscar" value="${esc(S.q)}">
+    <div class="row2"><select id="cg" aria-label="Para quién"><option value="all">Mujer y hombre</option><option value="mujer">Mujer</option><option value="hombre">Hombre</option></select>
+    <select id="cp" aria-label="Rango de precio">${PRICES.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></div>
+    <select id="cs" aria-label="Ordenar"><option value="rel">Más relevantes</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select></div>
+  <div class="chips" id="chips" role="group" aria-label="Categoría"></div>
+  <p class="count" id="count" aria-live="polite"></p><div class="grid" id="grid"></div>
+  <div class="loadmore" id="more"><button class="btn btn-line" id="morebtn" type="button" style="color:var(--ink)">Ver más joyas</button></div></div>`;
+  $("cg").value=S.g;chipsInto();gridInto();
+  $("cq").oninput=e=>{S.q=e.target.value;S.shown=24;gridInto()};
+  $("cg").onchange=e=>{S.g=e.target.value;S.shown=24;gridInto()};
+  $("cp").onchange=e=>{S.price=e.target.value;S.shown=24;gridInto()};
+  $("cs").onchange=e=>{S.sort=e.target.value;S.shown=24;gridInto()};
+  $("chips").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;S.t=b.dataset.t;S.shown=24;chipsInto();gridInto()};
+  $("morebtn").onclick=()=>{S.shown+=24;gridInto()};
+}
+
+/* Detalle */
+function productView(id){
+  const x=byId(id);
+  if(!x){view.innerHTML='<div class="container"><div class="empty">Esta joya ya no está disponible. <a href="#/catalogo" style="text-decoration:underline">Ver el catálogo</a></div></div>';return}
+  const rel=DATA.filter(d=>d.t===x.t&&d.id!==x.id).slice(0,4);
+  const wa=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola, quiero información de este producto:\n${x.nm}\nCód. ${x.id} · ${fmt(x.p)}\n${SITE}/${href(x)}`)}`;
+  view.innerHTML=`<div class="container"><nav class="crumbs" aria-label="Ruta"><a href="#/">Inicio</a> / <a href="#/catalogo">Catálogo</a> / <a href="#/catalogo?t=${x.t}">${esc(CAT_LABEL[x.t]||"Joyas")}</a></nav>
+  <article class="pd"><div class="pd-media">${ph(x)}</div>
+  <div class="pd-info"><p class="pd-code">Código ${x.id}</p><h1>${esc(x.nm)}</h1><p class="pd-price">${fmt(x.p)} <small>COP</small></p>
+    <ul class="facts"><li><span>Categoría</span><b>${esc(CAT_LABEL[x.t]||"Joyas")}</b></li><li><span>Disponibilidad</span><b>Disponible</b></li><li><span>Envío</span><b>Gratis en Colombia</b></li><li><span>Pago</span><b>Contra entrega</b></li></ul>
+    <div class="stack"><div class="act" data-id="${x.id}">${actHtml(x.id)}</div><button class="btn btn-gold" type="button" data-a="buy" data-id="${x.id}">Comprar ahora</button><a class="btn btn-line" style="color:var(--ink)" href="${wa}" target="_blank" rel="noopener" id="pwa">Consultar por WhatsApp</a></div></div></article>
+  ${rel.length?`<section class="related"><h2>También te puede gustar</h2><div class="grid">${rel.map(prodCard).join("")}</div></section>`:""}</div>
+  <div class="sticky"><div class="price">${fmt(x.p)}</div><div class="act" data-id="${x.id}" style="flex:1">${actHtml(x.id)}</div></div>`;
+  $("pwa").onclick=()=>track("WhatsAppClick",{content_ids:[String(x.id)],currency:"COP"});
+  document.body.classList.add("hassticky");
+  track("ViewContent",{content_ids:[String(x.id)],content_name:x.nm,value:x.p,currency:"COP"});
+  const ld=document.createElement("script");ld.type="application/ld+json";ld.id="ld-prod";
+  ld.textContent=JSON.stringify([{"@context":"https://schema.org","@type":"Product",name:x.nm,sku:String(x.id),category:CAT_LABEL[x.t]||"Joyería",brand:{"@type":"Brand",name:"DORALMA"},offers:{"@type":"Offer",priceCurrency:"COP",price:x.p,availability:"https://schema.org/InStock",url:SITE+"/"+href(x)}},
+    {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Inicio","#/"],["Catálogo","#/catalogo"],[x.nm,href(x)]].map((c,i)=>({"@type":"ListItem",position:i+1,name:c[0],item:SITE+"/"+c[1]}))}]);
+  document.head.appendChild(ld);
+}
+function policyView(){
+  view.innerHTML=`<div class="container"><div class="policy"><h1 style="font-size:clamp(34px,6vw,52px);margin:36px 0 10px">Políticas</h1>
+  <h2>Política de privacidad</h2><p>Los datos que escribes al hacer tu pedido (nombre, celular y dirección) se usan solo para gestionar, confirmar y entregar tu compra. No los vendemos ni los compartimos con fines distintos a la entrega.</p>
+  <h2>Términos y condiciones</h2><p>Los precios están en pesos colombianos (COP). Tu pedido se confirma por WhatsApp antes de despacharlo, y su disponibilidad se valida en ese momento.</p>
+  <h2>Política de envíos</h2><p>Envío gratis en Colombia según cobertura. El pago es contra entrega: pagas cuando recibes. Te confirmamos el tiempo estimado por WhatsApp según tu ciudad.</p>
+  <h2>Cambios, devoluciones y garantías</h2><p>Si tu pedido llega con algún problema, escríbenos por WhatsApp apenas lo recibas, con fotos y tu número de pedido, y revisamos tu caso.</p></div></div>`;
+}
+
+/* Router */
+const TITLE="DORALMA | Joyería en oro laminado 18K Colombia";
+function route(){
+  const h=(location.hash||"#/").slice(1),[path,qs]=h.split("?"),P=new URLSearchParams(qs||"");
+  const old=document.getElementById("ld-prod");if(old)old.remove();document.body.classList.remove("hassticky");
+  closeMenus();let cur="home",goTo=null;
+  if(path.startsWith("/producto/")){const id=parseInt(path.split("/")[2],10);productView(id);cur="";const x=byId(id);document.title=x?`${x.nm} | DORALMA`:TITLE}
+  else if(path==="/catalogo"){catalogView(P);cur=P.get("g")||"catalogo";document.title="Catálogo de joyas | DORALMA"}
+  else if(path==="/politicas"){policyView();cur="";document.title="Políticas | DORALMA"}
+  else{homeView();document.title=TITLE;if(path==="/colecciones"){cur="colecciones";goTo="colecciones"}else if(path==="/destacados"){cur="home";goTo="destacados"}}
+  document.querySelectorAll(".nav a").forEach(a=>{if(a.dataset.nav===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(goTo){const el=$(goTo);if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth"}),30)}else window.scrollTo(0,0);
+  refreshAll();
+}
+function closeMenus(){$("mnav").classList.remove("on");$("burger").setAttribute("aria-expanded","false");$("sbar").classList.remove("on");$("sbtn").setAttribute("aria-expanded","false")}
+$("burger").onclick=()=>{const on=$("mnav").classList.toggle("on");$("burger").setAttribute("aria-expanded",String(on))};
+$("sbtn").onclick=()=>{const on=$("sbar").classList.toggle("on");$("sbtn").setAttribute("aria-expanded",String(on));if(on)$("sq").focus()};
+$("sform").addEventListener("submit",e=>{e.preventDefault();const q=$("sq").value.trim();location.hash="#/catalogo"+(q?"?q="+encodeURIComponent(q):"");$("sq").value=""});
+window.addEventListener("hashchange",route);
+$("yr").textContent=new Date().getFullYear();
+$("fwa").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, quiero información sobre sus joyas.")}`;
+for(const d of DEPS){const o=document.createElement("option");o.value=o.textContent=d;$("f-dep").appendChild(o)}
+try{const k=JSON.parse(localStorage.getItem("datos-cliente-v1")||"null");if(k){$("f-name").value=k.name||"";$("f-phone").value=k.phone||"";$("f-dep").value=k.dep||"";$("f-city").value=k.city||"";$("f-addr").value=k.addr||"";$("f-hood").value=k.hood||""}}catch(e){}
 loadCatalog().then(j=>{
-  DATA=j;
-  $("gender").onchange=e=>{S.gender=e.target.value;render()};
-  const counts={};DATA.forEach(x=>counts[x.t]=(counts[x.t]||0)+1);
-  TYPE_OPTS=[["all","Todo"],...Object.keys(TYPE_LABEL).filter(k=>counts[k]).map(k=>[k,TYPE_LABEL[k]])];
-  chips($("type"),"type",TYPE_OPTS);tiles();
-  $("q").addEventListener("input",e=>{S.q=e.target.value;render()});
-  render();initCart();
-}).catch(()=>{$("grid").innerHTML='<div class="empty" style="grid-column:1/-1">No se pudo cargar el catálogo.</div>'});
+  DATA=prep(j);
+  for(const id of Object.keys(CART))if(!byId(id))delete CART[id];saveCart();
+  route();
+}).catch(()=>{view.innerHTML='<div class="container"><div class="empty">No se pudo cargar el catálogo. Intenta de nuevo en un momento.</div></div>'});
 </script>
 </body>
 </html>
