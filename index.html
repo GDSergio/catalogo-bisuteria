@@ -187,6 +187,9 @@ details p{margin:0 0 18px;color:var(--muted);max-width:70ch}
 .pd-price{font:700 30px/1.1 var(--body);margin:0 0 18px}
 .pd-price small{font-size:13px;color:var(--muted);font-weight:500}
 .facts{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+.pd-desc{margin:0 0 18px;color:var(--text);font-size:16px;line-height:1.6;max-width:56ch}
+.pd-h{font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.pd-list{margin:0 0 22px;padding-left:18px;line-height:1.7}.pd-list li::marker{color:var(--gold)}
 .facts li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .facts span{color:var(--muted)}
 .pd .stack{display:grid;gap:10px;max-width:420px}
@@ -547,6 +550,9 @@ function productView(id){
   view.innerHTML=`<div class="container"><nav class="crumbs" aria-label="Ruta"><a href="#/">Inicio</a> / <a href="#/catalogo">Catálogo</a> / <a href="#/catalogo?t=${x.t}">${esc(CAT_LABEL[x.t]||"Joyas")}</a></nav>
   <article class="pd"><div class="pd-media">${ph(x,"","(min-width:900px) 520px,100vw")}</div>
   <div class="pd-info"><p class="pd-code">Código ${x.id}</p><h1>${esc(x.nm)}</h1><p class="pd-price">${fmt(x.p)} <small>COP</small></p>
+    ${x.d?`<p class="pd-desc">${esc(x.d)}</p>`:""}
+    ${x.f&&x.f.length?`<h2 class="pd-h">Detalles</h2><ul class="facts">${x.f.map(r=>`<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b></li>`).join("")}</ul>`:""}
+    ${x.b&&x.b.length?`<h2 class="pd-h">Incluye</h2><ul class="pd-list">${x.b.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
     <ul class="facts"><li><span>Categoría</span><b>${esc(CAT_LABEL[x.t]||"Joyas")}</b></li><li><span>Disponibilidad</span><b>Disponible</b></li><li><span>Envío</span><b>Gratis en Colombia</b></li><li><span>Pago</span><b>Contra entrega</b></li></ul>
     <div class="stack"><div class="act" data-id="${x.id}">${actHtml(x.id)}</div><button class="btn btn-gold" type="button" data-a="buy" data-id="${x.id}">Comprar ahora</button><a class="btn btn-line" style="color:var(--ink)" href="${wa}" target="_blank" rel="noopener" id="pwa">Consultar por WhatsApp</a></div></div></article>
   ${rel.length?`<section class="related"><h2>También te puede gustar</h2><div class="grid">${rel.map(prodCard).join("")}</div></section>`:""}</div>
@@ -555,7 +561,7 @@ function productView(id){
   document.body.classList.add("hassticky");
   track("ViewContent",{content_ids:[String(x.id)],content_name:x.nm,value:x.p,currency:"COP"});
   const ld=document.createElement("script");ld.type="application/ld+json";ld.id="ld-prod";
-  ld.textContent=JSON.stringify([{"@context":"https://schema.org","@type":"Product",name:x.nm,sku:String(x.id),category:CAT_LABEL[x.t]||"Joyería",brand:{"@type":"Brand",name:"DORALMA"},offers:{"@type":"Offer",priceCurrency:"COP",price:x.p,availability:"https://schema.org/InStock",url:SITE+"/"+href(x)}},
+  ld.textContent=JSON.stringify([{"@context":"https://schema.org","@type":"Product",name:x.nm,sku:String(x.id),category:CAT_LABEL[x.t]||"Joyería",...(x.d?{description:x.d}:{}),brand:{"@type":"Brand",name:"DORALMA"},offers:{"@type":"Offer",priceCurrency:"COP",price:x.p,availability:"https://schema.org/InStock",url:SITE+"/"+href(x)}},
     {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Inicio","#/"],["Catálogo","#/catalogo"],[x.nm,href(x)]].map((c,i)=>({"@type":"ListItem",position:i+1,name:c[0],item:SITE+"/"+c[1]}))}]);
   document.head.appendChild(ld);
 }
