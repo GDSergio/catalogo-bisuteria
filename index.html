@@ -34,7 +34,7 @@ h1{margin:0;padding:.04em .08em .16em 0;font:italic 600 clamp(84px,26vw,210px)/1
 .tile[aria-pressed=true] span{color:var(--gold-hi)}
 .tile[aria-pressed=true] .ph{outline:2px solid var(--gold);outline-offset:3px}
 @media(min-width:760px){.tile{width:calc((100% - 60px)/6)}}
-.filters{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 18px 0;margin-top:26px;border-bottom:1px solid var(--line)}
+.filters{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:12px 18px 0;margin-top:30px;border-bottom:1px solid var(--line)}
 .filters .in{max-width:1100px;margin:0 auto;display:grid;gap:4px}
 input[type=search]{width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;font:inherit;color:inherit}
 input[type=search]::placeholder{color:#6d675b}
@@ -103,10 +103,6 @@ footer b{font:italic 500 34px/1 var(--display);color:var(--gold);display:block;m
   <h1>Kyrah</h1>
   <p class="sub">Joyas para ella y para él, con el brillo que se nota.</p>
 </header>
-<section class="cols" aria-label="Colecciones">
-  <h2>Elige una colección</h2>
-  <div class="tiles" id="tiles"></div>
-</section>
 <div class="filters">
   <div class="in">
     <input id="q" type="search" placeholder="Buscar una joya o un código" aria-label="Buscar productos">
@@ -267,7 +263,7 @@ function setType(v){
   S.type=v;chips($("type"),"type",TYPE_OPTS);tiles();render();
 }
 function tiles(){
-  const box=$("tiles");box.innerHTML="";
+  const box=$("tiles");if(!box)return;box.innerHTML="";
   for(const k of Object.keys(TYPE_LABEL)){
     const x=DATA.find(d=>d.t===k&&d.s!=null);if(!x)continue;
     const b=document.createElement("button");b.type="button";b.className="tile";b.setAttribute("aria-pressed",String(S.type===k));
