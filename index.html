@@ -136,7 +136,7 @@ h2{font-size:clamp(30px,5vw,46px);line-height:1.1}
 .cat .pic{border-radius:var(--r)}
 .col .pic{border-radius:0}
 .line .pic{border-radius:6px}
-.mosaic .pic{height:100%}
+.mosaic>*{min-width:0;min-height:0}.mosaic .pic{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .ph.nophoto{display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:8px;background-image:none}
 
 /* Colecciones */
@@ -322,7 +322,7 @@ const COLS=[
   {k:"devocion",n:"Devoción",d:"Joyas con significado.",a:"Unisex",f:x=>x.t==="religioso"||/guadalupe|benito|virgen|cruz|rosario|divino|santo/i.test(x.n)},
   {k:"vinculo",n:"Vínculo",d:"Detalles que nos unen.",a:"Parejas",f:x=>/pareja/i.test(x.n)}
 ];
-const PRICES=[["all","Todos los precios"],["0-100000","Hasta $100.000"],["100000-130000","$100.000 a $130.000"],["130000-180000","$130.000 a $180.000"],["180000-99999999","Más de $180.000"]];
+const PRICES=[["all","Cualquier precio"],["0-100000","Hasta $100.000"],["100000-130000","$100.000 a $130.000"],["130000-180000","$130.000 a $180.000"],["180000-99999999","Más de $180.000"]];
 const ICON={
   truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
   wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
